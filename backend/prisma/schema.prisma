@@ -1,0 +1,42 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  password      String
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  savedColleges SavedCollege[]
+}
+
+model College {
+  id             String         @id @default(uuid())
+  name           String
+  location       String
+  fees           Int            // Annual fee in INR
+  rating         Float          // Rating out of 5.0
+  overview       String
+  courses        Json           // Array of courses (e.g. ["Computer Science", "Mechanical", "Electrical"])
+  placementStats Json           // Object containing avg/highest packages & placement rate
+  imageUrl       String?        // Path to local asset or remote image
+  savedBy        SavedCollege[]
+}
+
+model SavedCollege {
+  id        String   @id @default(uuid())
+  userId    String
+  collegeId String
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, collegeId])
+}

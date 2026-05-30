@@ -1,0 +1,20 @@
+# Dependency directories
+node_modules/
+**/node_modules/
+
+# Build outputs
+/backend/dist
+/frontend/.next
+/frontend/out
+
+# Local environment variables and secrets (CRITICAL)
+.env
+.env.local
+.env.*.local
+*.env
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
